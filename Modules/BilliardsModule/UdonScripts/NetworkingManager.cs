@@ -1024,6 +1024,7 @@ public class NetworkingManager : UdonSharpBehaviour
                 table.checkDistanceLoD(); // Disables the LoD if owner & game is on
                 OnDeserialization(); // this will run the last recieved simulation
             }
+            if (!table.isLocalSimulationRunning && (!table.waitingForUpdate || delayedDeserialization)) return;
             if (!Utilities.IsValid(simOwner) || simOwner.playerId == table.simulationOwnerID)
             {
                 table.isLocalSimulationOurs = true;
